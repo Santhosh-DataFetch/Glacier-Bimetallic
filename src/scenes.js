@@ -1,0 +1,39 @@
+export const GAME_STATES = {
+  BOOT: 'BOOT',
+  TITLE: 'TITLE',
+  LEVEL_INTRO: 'LEVEL_INTRO',
+  PLAYING: 'PLAYING',
+  INTERACTING: 'INTERACTING',
+  PAUSED: 'PAUSED',
+  PLAYER_DEAD: 'PLAYER_DEAD',
+  LEVEL_COMPLETE: 'LEVEL_COMPLETE',
+  GAME_COMPLETE: 'GAME_COMPLETE',
+};
+
+export class SceneTransition {
+  constructor(veilEl) {
+    this.veilEl = veilEl;
+    this.busy = false;
+  }
+
+  async run(midpointCallback) {
+    if (this.busy) {
+      midpointCallback();
+      return;
+    }
+    this.busy = true;
+    this.veilEl.classList.remove('hidden');
+    // Force reflow for smooth fade
+    void this.veilEl.offsetWidth;
+    this.veilEl.classList.add('active');
+
+    await new Promise((r) => setTimeout(r, 240));
+    midpointCallback();
+    await new Promise((r) => setTimeout(r, 40));
+
+    this.veilEl.classList.remove('active');
+    await new Promise((r) => setTimeout(r, 280));
+    this.veilEl.classList.add('hidden');
+    this.busy = false;
+  }
+}

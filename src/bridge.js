@@ -1,0 +1,45 @@
+export class CrevasseBridge {
+  constructor(config) {
+    this.id = config.id;
+    this.pivotX = config.pivotX;
+    this.pivotY = config.pivotY;
+    this.length = config.length ?? 220;
+    this.thickness = config.thickness ?? 16;
+    this.facing = config.facing ?? 1; // +1 extends right, -1 extends left
+    this.assemblyId = config.assemblyId;
+
+    this.angle = 0;
+    this.temperature = 50;
+    this.locked = false;
+    this.lockAnim = 0;
+  }
+
+  reset(assembly) {
+    this.locked = false;
+    this.lockAnim = 0;
+    if (assembly) {
+      this.angle = assembly.angle;
+      this.temperature = assembly.temperature;
+    }
+  }
+
+  update(dt, assembly) {
+    if (assembly) {
+      // Smoothly follow simulated bimetallic strip angle
+      this.angle += (assembly.angle - this.angle) * Math.min(1, dt * 16);
+      this.temperature = assembly.temperature;
+    }
+    if (this.lockAnim > 0) {
+      this.lockAnim = Math.max(0, this.lockAnim - dt * 1.5);
+    }
+  }
+
+  getSurfaceSegment() {
+    const rad = (this.angle * Math.PI) / 180;
+    const x1 = this.pivotX;
+    const y1 = this.pivotY;
+    const x2 = this.pivotX + this.facing * this.length * Math.cos(rad);
+    const y2 = this.pivotY - this.length * Math.sin(rad);
+    return { x1, y1, x2, y2 };
+  }
+}
