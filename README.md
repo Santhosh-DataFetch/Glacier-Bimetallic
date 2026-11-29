@@ -6,6 +6,9 @@
     <strong>G1033</strong> · 2D Platformer · HTML5 Canvas · Vanilla JavaScript
   </p>
   <p>
+    <a href="https://glacier-bimetallic.vercel.app/"><strong>▶ PLAY THE LIVE DEMO</strong></a>
+  </p>
+  <p>
     <a href="https://github.com/Santhosh-DataFetch/Glacier-Bimetallic">View Source</a>
     ·
     <a href="https://github.com/Santhosh-DataFetch/Glacier-Bimetallic/issues">Report an Issue</a>
