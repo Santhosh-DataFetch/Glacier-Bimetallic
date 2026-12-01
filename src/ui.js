@@ -1,5 +1,6 @@
 import { GAME_STATES } from './scenes.js';
 
+/** Formats elapsed seconds as MM:SS.d telemetry string. */
 export function formatTime(sec) {
   const mins = Math.floor(sec / 60);
   const rem = sec % 60;
@@ -8,6 +9,7 @@ export function formatTime(sec) {
   return `${String(mins).padStart(2, '0')}:${String(whole).padStart(2, '0')}.${tenths}`;
 }
 
+/** Manages DOM HUD telemetry, thermal console controls, and menu screens. */
 export class UIController {
   constructor(game) {
     this.game = game;
