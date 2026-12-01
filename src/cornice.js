@@ -126,7 +126,8 @@ export class SnowCornice {
       }
 
       case CORNICE_STATES.FALLING: {
-        this.vy += 1550 * dt;
+        const CORNICE_FALL_GRAVITY = 1550;
+        this.vy += CORNICE_FALL_GRAVITY * dt;
         this.y += this.vy * dt;
         if (this.y + this.h >= this.impactY) {
           this.y = this.impactY - this.h;
