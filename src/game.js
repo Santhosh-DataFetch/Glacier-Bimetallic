@@ -233,7 +233,7 @@ export class Game {
     }
 
     if (this.state === GAME_STATES.PAUSED) {
-      if (this.input.wasPressed('Escape')) {
+      if (this.input.wasPressed('Escape', 'KeyP')) {
         this.togglePause();
       }
       return;
@@ -261,6 +261,16 @@ export class Game {
       } else {
         this.togglePause();
       }
+      return;
+    }
+
+    if (this.state === GAME_STATES.PLAYING && this.input.wasPressed('KeyP')) {
+      this.togglePause();
+      return;
+    }
+
+    if (this.state === GAME_STATES.PLAYING && this.input.wasPressed('Backspace')) {
+      this.restartCurrentLevel();
       return;
     }
 
