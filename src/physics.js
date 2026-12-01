@@ -18,6 +18,8 @@ export function aabbOverlap(a, b) {
   );
 }
 
+const WORLD_BOUNDS = { minX: 8, maxX: 1272 };
+
 /**
  * Resolves player movement against solid platforms, one-way decks, moving platforms,
  * and angled bimetallic bridges without jitter or ledge snagging.
@@ -37,11 +39,11 @@ export function resolvePlayerWorldCollisions(player, level, dt) {
   player.x += player.vx * dt;
 
   // Keep player inside horizontal world bounds
-  if (player.x < 8) {
-    player.x = 8;
+  if (player.x < WORLD_BOUNDS.minX) {
+    player.x = WORLD_BOUNDS.minX;
     player.vx = 0;
-  } else if (player.x + player.w > 1272) {
-    player.x = 1272 - player.w;
+  } else if (player.x + player.w > WORLD_BOUNDS.maxX) {
+    player.x = WORLD_BOUNDS.maxX - player.w;
     player.vx = 0;
   }
 
