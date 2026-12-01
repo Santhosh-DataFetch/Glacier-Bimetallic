@@ -6,9 +6,14 @@ import { lerp } from './physics.js';
  */
 export class ThreeSecondShadow {
   constructor(delaySeconds = 3.0) {
-    this.delaySeconds = delaySeconds;
+    this.delaySeconds = Math.max(0.5, delaySeconds);
     this.collisionTolerance = 6; // inset px for fair silhouette overlap
     this.reset();
+  }
+
+  /** Returns the configured echo replay delay in seconds. */
+  getDelaySeconds() {
+    return this.delaySeconds;
   }
 
   reset() {
