@@ -39,7 +39,9 @@ export class InputManager {
 
     window.addEventListener('blur', () => {
       this.keysDown.clear();
+      this.keysJustPressed.clear();
       this.mouse.down = false;
+      this.mouse.justPressed = false;
     });
 
     const updatePointer = (e) => {
