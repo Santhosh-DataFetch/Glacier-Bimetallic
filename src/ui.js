@@ -57,10 +57,8 @@ export class UIController {
       subAudio: document.getElementById('submenu-audio'),
       subCredits: document.getElementById('submenu-credits'),
 
-      cardLevel1: document.getElementById('card-level-1'),
-      cardLevel2: document.getElementById('card-level-2'),
-      lcStatus1: document.getElementById('lc-status-1'),
-      lcStatus2: document.getElementById('lc-status-2'),
+      levelCards: Array.from(document.querySelectorAll('.level-card')),
+      levelStatuses: [1, 2, 3, 4, 5].map((n) => document.getElementById(`lc-status-${n}`)),
 
       pauseOverlay: document.getElementById('pause-overlay'),
       defeatOverlay: document.getElementById('defeat-overlay'),
@@ -68,6 +66,7 @@ export class UIController {
       defeatReason: document.getElementById('defeat-reason'),
 
       levelCompleteOverlay: document.getElementById('level-complete-overlay'),
+      btnNextLevel: document.getElementById('btn-next-level'),
       lcTime: document.getElementById('lc-time'),
       lcLatches: document.getElementById('lc-latches'),
       lcRetries: document.getElementById('lc-retries'),
@@ -114,14 +113,13 @@ export class UIController {
       btn.addEventListener('click', () => this._showTitleSubmenu('main'));
     });
 
-    this.els.cardLevel1.addEventListener('click', () => {
-      unlockAudio();
-      this.game.startLevel(0);
-    });
-    this.els.cardLevel2.addEventListener('click', () => {
-      if (this.els.cardLevel2.disabled) return;
-      unlockAudio();
-      this.game.startLevel(1);
+    this.els.levelCards.forEach((card) => {
+      card.addEventListener('click', () => {
+        if (card.disabled) return;
+        const idx = Number(card.dataset.level);
+        unlockAudio();
+        this.game.startLevel(idx);
+      });
     });
 
     // HUD buttons
@@ -146,7 +144,9 @@ export class UIController {
     document.getElementById('btn-defeat-menu').addEventListener('click', () => this.game.returnToTitle());
 
     // Level complete
-    document.getElementById('btn-next-level').addEventListener('click', () => this.game.startLevel(1));
+    this.els.btnNextLevel.addEventListener('click', () => {
+      this.game.startLevel(this.game.currentLevelIndex + 1);
+    });
     document.getElementById('btn-lc-replay').addEventListener('click', () => this.game.restartCurrentLevel());
 
     // Victory
@@ -212,17 +212,17 @@ export class UIController {
 
   refreshProgression() {
     const unlocked = this.game.unlockedLevelIndex;
-    const completed1 = this.game.completedLevels.has(0);
-    const completed2 = this.game.completedLevels.has(1);
-
-    this.els.lcStatus1.textContent = completed1 ? 'CLEARED' : 'AVAILABLE';
-    if (unlocked >= 1) {
-      this.els.cardLevel2.disabled = false;
-      this.els.lcStatus2.textContent = completed2 ? 'CLEARED' : 'AVAILABLE';
-    } else {
-      this.els.cardLevel2.disabled = true;
-      this.els.lcStatus2.textContent = 'LOCKED — CLEAR SECTOR 01';
-    }
+    this.els.levelCards.forEach((card, i) => {
+      const statusEl = this.els.levelStatuses[i];
+      const cleared = this.game.completedLevels.has(i);
+      if (i <= unlocked) {
+        card.disabled = false;
+        if (statusEl) statusEl.textContent = cleared ? 'CLEARED' : 'AVAILABLE';
+      } else {
+        card.disabled = true;
+        if (statusEl) statusEl.textContent = `LOCKED — CLEAR SECTOR 0${i}`;
+      }
+    });
   }
 
   syncState(state) {
@@ -348,10 +348,11 @@ export class UIController {
     this.els.defeatReason.textContent = reason;
   }
 
-  showLevelComplete(timeSec, latches, totalLatches, retries) {
+  showLevelComplete(timeSec, latches, totalLatches, retries, nextSector = 2) {
     this.els.lcTime.textContent = formatTime(timeSec);
     this.els.lcLatches.textContent = `${latches} / ${totalLatches}`;
     this.els.lcRetries.textContent = String(retries);
+    this.els.btnNextLevel.textContent = `PROCEED TO SECTOR ${String(nextSector).padStart(2, '0')}`;
   }
 
   showGameComplete(totalTimeSec, totalCircuits, totalRetries) {

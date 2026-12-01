@@ -29,8 +29,8 @@ export class Game {
 
     this.unlockedLevelIndex = 0;
     this.completedLevels = new Set();
-    this.levelRetries = [0, 0];
-    this.levelBestTimes = [0, 0];
+    this.levelRetries = LEVEL_DEFINITIONS.map(() => 0);
+    this.levelBestTimes = LEVEL_DEFINITIONS.map(() => 0);
 
     this.timeSec = 0;
     this.deathCooldown = 0;
@@ -195,13 +195,19 @@ export class Game {
 
     const totalLatches = this.level.assemblies.length;
     if (idx === LEVEL_DEFINITIONS.length - 1) {
-      const totalTime = this.levelBestTimes[0] + this.levelBestTimes[1];
+      const totalTime = this.levelBestTimes.reduce((acc, v) => acc + v, 0);
       const totalCircuits = LEVEL_DEFINITIONS.reduce((acc, d) => acc + d.assemblies.length, 0);
-      const totalRetries = this.levelRetries[0] + this.levelRetries[1];
+      const totalRetries = this.levelRetries.reduce((acc, v) => acc + v, 0);
       this.ui.showGameComplete(totalTime, totalCircuits, totalRetries);
       this._setState(GAME_STATES.GAME_COMPLETE);
     } else {
-      this.ui.showLevelComplete(this.level.elapsed, totalLatches, totalLatches, this.levelRetries[idx]);
+      this.ui.showLevelComplete(
+        this.level.elapsed,
+        totalLatches,
+        totalLatches,
+        this.levelRetries[idx],
+        idx + 2
+      );
       this._setState(GAME_STATES.LEVEL_COMPLETE);
     }
   }

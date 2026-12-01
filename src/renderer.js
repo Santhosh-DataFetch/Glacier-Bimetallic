@@ -13,6 +13,9 @@ export class Renderer {
     const map = {
       cavern: 'assets/bg_cavern.jpg',
       alpine: 'assets/bg_alpine.jpg',
+      vault: 'assets/bg_vault.jpg',
+      chasm: 'assets/bg_chasm.jpg',
+      core: 'assets/bg_core.jpg',
     };
     for (const [key, src] of Object.entries(map)) {
       const img = new Image();
@@ -123,8 +126,12 @@ export class Renderer {
     // 4. Copper Conduits
     this._drawConduits(ctx, level, timeSec);
 
-    // 5. Geothermal Vent Glow (Level 2 Assembly 2)
-    if (level.index === 1) {
+    // 5. Geothermal Vent Glows
+    if (level.vents && level.vents.length > 0) {
+      for (const v of level.vents) {
+        this._drawGeothermalVent(ctx, v.x, v.y, timeSec);
+      }
+    } else if (level.index === 1) {
       this._drawGeothermalVent(ctx, 995, 295, timeSec);
     }
 

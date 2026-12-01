@@ -681,8 +681,11 @@ html, body {
 
 .submenu-card {
   width: 540px;
-  max-width: 90%;
+  max-width: 92%;
   padding: 20px 24px;
+}
+#submenu-levels.submenu-card {
+  width: 780px;
 }
 .submenu-header {
   display: flex;
@@ -715,15 +718,15 @@ html, body {
 
 .level-cards {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
 }
 .level-card {
   text-align: left;
   background: rgba(12, 28, 46, 0.85);
   border: 1px solid rgba(112, 185, 203, 0.35);
   border-radius: 6px;
-  padding: 14px;
+  padding: 11px 12px;
   color: var(--frost-white);
   cursor: pointer;
   transition: border-color 0.15s, transform 0.12s;
