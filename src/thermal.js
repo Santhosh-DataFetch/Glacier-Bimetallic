@@ -1,5 +1,9 @@
 import { clamp } from './physics.js';
 
+/**
+ * Simulates a bonded dual-metal thermal strip with inertia, ambient drift,
+ * target alignment windows, stabilization hold timing, and circuit latching.
+ */
 export class ThermalAssembly {
   constructor(config) {
     this.id = config.id;
