@@ -1,3 +1,7 @@
+/**
+ * Tracks keyboard press/hold/release states and projects mouse coordinates
+ * into the fixed 1280x720 logical playfield.
+ */
 export class InputManager {
   constructor(canvas) {
     this.canvas = canvas;
