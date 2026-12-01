@@ -137,8 +137,10 @@ export class ThermalAssembly {
     this.thermalVelocity += (targetRate - this.thermalVelocity) * blend;
 
     const prevAngle = this.angle;
-    this.temperature = clamp(this.temperature + this.thermalVelocity * dt, 0, 100);
-    if ((this.temperature <= 0 && this.thermalVelocity < 0) || (this.temperature >= 100 && this.thermalVelocity > 0)) {
+    const MIN_TEMP = 0;
+    const MAX_TEMP = 100;
+    this.temperature = clamp(this.temperature + this.thermalVelocity * dt, MIN_TEMP, MAX_TEMP);
+    if ((this.temperature <= MIN_TEMP && this.thermalVelocity < 0) || (this.temperature >= MAX_TEMP && this.thermalVelocity > 0)) {
       this.thermalVelocity = 0;
     }
 
