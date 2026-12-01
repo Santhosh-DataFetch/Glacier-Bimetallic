@@ -1,5 +1,19 @@
 import { resolvePlayerWorldCollisions } from './physics.js';
 
+const PLAYER_PHYSICS = {
+  maxSpeed: 275,
+  gravity: 1350,
+  jumpVelocity: -540,
+  jumpCutMult: 0.48,
+  coyoteTime: 0.11,
+  jumpBufferTime: 0.12,
+  maxFallSpeed: 820,
+};
+
+/**
+ * Alpine explorer controller with coyote time, jump buffering, variable jump height,
+ * and surface-specific snow, ice, and metal acceleration/friction.
+ */
 export class Player {
   constructor() {
     this.w = 28;
@@ -43,11 +57,7 @@ export class Player {
       return;
     }
 
-    // Physics constants
-    const maxSpeed = 275;
-    const gravity = 1350;
-    const jumpVelocity = -540;
-    const jumpCutMult = 0.48;
+    const { maxSpeed, gravity, jumpVelocity, jumpCutMult } = PLAYER_PHYSICS;
 
     const isIce = this.onGround && this.groundSurface === 'ice';
     const accel = this.onGround ? (isIce ? 760 : 2050) : 1400;
