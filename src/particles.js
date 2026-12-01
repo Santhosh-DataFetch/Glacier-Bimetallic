@@ -1,5 +1,9 @@
 import { lerp } from './physics.js';
 
+/**
+ * Lightweight Canvas 2D particle, ambient snowfall, electrical arc,
+ * and controlled screen-shake manager.
+ */
 export class ParticleSystem {
   constructor() {
     this.particles = [];
