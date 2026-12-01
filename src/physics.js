@@ -1,11 +1,14 @@
+/** Clamps a numeric value between inclusive min and max bounds. */
 export function clamp(val, min, max) {
   return Math.max(min, Math.min(max, val));
 }
 
+/** Linearly interpolates between a and b by normalized factor t. */
 export function lerp(a, b, t) {
   return a + (b - a) * t;
 }
 
+/** Returns true when two axis-aligned bounding boxes overlap. */
 export function aabbOverlap(a, b) {
   return (
     a.x < b.x + b.w &&
