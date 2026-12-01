@@ -1,5 +1,6 @@
 import { aabbOverlap } from './physics.js';
 
+/** Seven sequential lifecycle states for shearing snow cornice hazards. */
 export const CORNICE_STATES = {
   STABLE: 'STABLE',
   WARNING: 'WARNING',
@@ -10,6 +11,7 @@ export const CORNICE_STATES = {
   RECOVERY: 'RECOVERY',
 };
 
+/** Overhead snow overhang that cycles through telegraph, fracture, fall, and recovery. */
 export class SnowCornice {
   constructor(config) {
     this.id = config.id;
