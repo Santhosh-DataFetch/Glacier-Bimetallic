@@ -1,3 +1,4 @@
+/** Explicit finite state identifiers for the Glacier Bimetallic game loop. */
 export const GAME_STATES = {
   BOOT: 'BOOT',
   TITLE: 'TITLE',
@@ -10,6 +11,7 @@ export const GAME_STATES = {
   GAME_COMPLETE: 'GAME_COMPLETE',
 };
 
+/** Coordinates smooth screen-veil fade transitions between game scenes. */
 export class SceneTransition {
   constructor(veilEl) {
     this.veilEl = veilEl;
