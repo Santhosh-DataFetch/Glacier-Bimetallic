@@ -1,3 +1,7 @@
+/**
+ * Mechanical crevasse bridge whose rotation angle tracks a paired ThermalAssembly
+ * and locks solidly when the circuit latch engages.
+ */
 export class CrevasseBridge {
   constructor(config) {
     this.id = config.id;
