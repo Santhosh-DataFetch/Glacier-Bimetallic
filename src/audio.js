@@ -1,3 +1,7 @@
+/**
+ * Procedural Web Audio API synthesizer for Arctic wind ambience, surface-aware
+ * footsteps, thermal heating/cooling cues, electrical latches, and cornice impacts.
+ */
 export class AudioSystem {
   constructor() {
     this.ctx = null;
