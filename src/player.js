@@ -88,13 +88,13 @@ export class Player {
 
     // Coyote time & jump buffering
     if (this.onGround) {
-      this.coyoteTimer = 0.11;
+      this.coyoteTimer = PLAYER_PHYSICS.coyoteTime;
     } else {
       this.coyoteTimer = Math.max(0, this.coyoteTimer - dt);
     }
 
     if (!this.isInteracting && input.wasPressed('Space', 'KeyW', 'ArrowUp')) {
-      this.jumpBufferTimer = 0.12;
+      this.jumpBufferTimer = PLAYER_PHYSICS.jumpBufferTime;
     } else {
       this.jumpBufferTimer = Math.max(0, this.jumpBufferTimer - dt);
     }
@@ -118,7 +118,7 @@ export class Player {
     }
 
     // Gravity
-    this.vy = Math.min(820, this.vy + gravity * dt);
+    this.vy = Math.min(PLAYER_PHYSICS.maxFallSpeed, this.vy + gravity * dt);
 
     // Resolve collisions
     this.wasOnGround = this.onGround;
