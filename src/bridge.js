@@ -1,3 +1,6 @@
+const BRIDGE_FOLLOW_RATE = 16;
+const LOCK_ANIM_DECAY = 1.5;
+
 /**
  * Mechanical crevasse bridge whose rotation angle tracks a paired ThermalAssembly
  * and locks solidly when the circuit latch engages.
@@ -30,11 +33,11 @@ export class CrevasseBridge {
   update(dt, assembly) {
     if (assembly) {
       // Smoothly follow simulated bimetallic strip angle
-      this.angle += (assembly.angle - this.angle) * Math.min(1, dt * 16);
+      this.angle += (assembly.angle - this.angle) * Math.min(1, dt * BRIDGE_FOLLOW_RATE);
       this.temperature = assembly.temperature;
     }
     if (this.lockAnim > 0) {
-      this.lockAnim = Math.max(0, this.lockAnim - dt * 1.5);
+      this.lockAnim = Math.max(0, this.lockAnim - dt * LOCK_ANIM_DECAY);
     }
   }
 
