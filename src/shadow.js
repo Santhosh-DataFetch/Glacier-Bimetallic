@@ -1,5 +1,9 @@
 import { lerp } from './physics.js';
 
+/**
+ * Records timestamped explorer trajectories and replays an interpolated
+ * spectral echo exactly three seconds behind the player.
+ */
 export class ThreeSecondShadow {
   constructor(delaySeconds = 3.0) {
     this.delaySeconds = delaySeconds;
