@@ -11,6 +11,10 @@ export const GAME_STATES = {
   GAME_COMPLETE: 'GAME_COMPLETE',
 };
 
+const FADE_OUT_MS = 240;
+const HOLD_MS = 40;
+const FADE_IN_MS = 280;
+
 /** Coordinates smooth screen-veil fade transitions between game scenes. */
 export class SceneTransition {
   constructor(veilEl) {
@@ -29,12 +33,12 @@ export class SceneTransition {
     void this.veilEl.offsetWidth;
     this.veilEl.classList.add('active');
 
-    await new Promise((r) => setTimeout(r, 240));
+    await new Promise((r) => setTimeout(r, FADE_OUT_MS));
     midpointCallback();
-    await new Promise((r) => setTimeout(r, 40));
+    await new Promise((r) => setTimeout(r, HOLD_MS));
 
     this.veilEl.classList.remove('active');
-    await new Promise((r) => setTimeout(r, 280));
+    await new Promise((r) => setTimeout(r, FADE_IN_MS));
     this.veilEl.classList.add('hidden');
     this.busy = false;
   }
