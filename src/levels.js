@@ -2,6 +2,7 @@ import { ThermalAssembly } from './thermal.js';
 import { CrevasseBridge } from './bridge.js';
 import { SnowCornice } from './cornice.js';
 
+/** Campaign definitions for Sectors 01 through 05 in Glacier Bimetallic. */
 export const LEVEL_DEFINITIONS = [
   {
     index: 0,
