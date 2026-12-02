@@ -1,6 +1,10 @@
 import { drawExplorer } from './animation.js';
 import { CORNICE_STATES } from './cornice.js';
 
+/**
+ * Multi-layered Arctic Noir 2D Canvas renderer handling parallax backdrops,
+ * bimetallic bridges, consoles, cornices, shadow echoes, and lighting effects.
+ */
 export class Renderer {
   constructor(canvas) {
     this.canvas = canvas;
