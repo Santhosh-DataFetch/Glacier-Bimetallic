@@ -1,7 +1,7 @@
 /**
  * Layered Arctic Noir procedural character & shadow animator.
  * Draws the alpine explorer (and 3-second shadow echo) with consistent foot grounding
- * and smooth transitions across all 8 animation states.
+ * and smooth transitions across 8 states: idle, walk, run, jump, fall, land, interact, dead.
  */
 export function drawExplorer(ctx, entity, { isShadow = false, timeSec = 0, nearThermal = false } = {}) {
   const cx = entity.x + entity.w * 0.5;
