@@ -1,257 +1,255 @@
 <div align="center">
-  <img src="assets/bg_cavern.jpg" alt="Glacier Bimetallic — frozen research cavern environment" width="100%" />
-  <h1>GLACIER BIMETALLIC</h1>
-  <h3>A thermal-physics survival platformer set beneath an unstable alpine glacier.</h3>
-  <p>
-    <strong>G1033</strong> · 2D Platformer · HTML5 Canvas · Vanilla JavaScript
-  </p>
-  <p>
-    <a href="https://glacier-bimetallic.vercel.app/"><strong>▶ PLAY THE LIVE DEMO</strong></a>
-  </p>
-  <p>
-    <a href="https://github.com/Santhosh-DataFetch/Glacier-Bimetallic">View Source</a>
-    ·
-    <a href="https://github.com/Santhosh-DataFetch/Glacier-Bimetallic/issues">Report an Issue</a>
-  </p>
+
+<img src="assets/bg_core.jpg" alt="Glacier Bimetallic — Sub-Glacial Reactor Core & Thermal Facility" width="100%" />
+
+<h1>GLACIER BIMETALLIC</h1>
+<h3><em>Arctic Noir Thermal-Physics Survival Platformer</em></h3>
+
+<p>
+  <strong>Bend copper–steel crevasse bridges at exact thermal thresholds while a three-second echo retraces every step you take.</strong>
+</p>
+
+<p>
+  <a href="https://glacier-bimetallic.vercel.app/">
+    <img src="https://img.shields.io/badge/▶_PLAY_LIVE_DEMO-FF9B42?style=for-the-badge&logo=vercel&logoColor=081322" alt="Play Live Demo on Vercel" />
+  </a>
+  <a href="https://github.com/Santhosh-DataFetch/Glacier-Bimetallic">
+    <img src="https://img.shields.io/badge/GAME_ID-G1033-24536B?style=for-the-badge" alt="Game ID G1033" />
+  </a>
+  <img src="https://img.shields.io/badge/SECTORS-05_PLAYABLE-70B9CB?style=for-the-badge" alt="5 Playable Sectors" />
+  <img src="https://img.shields.io/badge/CIRCUITS-11_BIMETALLIC-B66B43?style=for-the-badge" alt="11 Bimetallic Circuits" />
+  <img src="https://img.shields.io/badge/ENGINE-HTML5_CANVAS_2D-12283E?style=for-the-badge" alt="HTML5 Canvas 2D" />
+</p>
+
+<p>
+  <a href="#the-expedition">Overview</a> ·
+  <a href="#the-five-sectors">5 Sectors</a> ·
+  <a href="#core-systems">Core Systems</a> ·
+  <a href="#controls">Controls</a> ·
+  <a href="#run-locally">Run Locally</a> ·
+  <a href="#architecture">Architecture</a>
+</p>
+
 </div>
 
 ---
 
-## The expedition
+## The Expedition
 
-An abandoned research station lies buried inside an alpine glacier. Its emergency route is broken: crevasse bridges are controlled by experimental copper–steel bimetallic assemblies, circuit latches require precise thermal alignment, and the mountain itself is becoming increasingly unstable.
+An abandoned industrial research complex lies entombed inside an unstable alpine glacier. Its emergency extraction route has failed: crevasse bridges are driven by experimental **copper–steel bimetallic assemblies**, circuit latches demand exact temperature-and-angle equilibrium, and overhead snow cornices shear away without mercy.
 
-You are the station's last explorer. Heat and cool the mechanisms to bend the bridges into position, stabilize each circuit, cross the ice, and reach the airlock. Every movement is recorded by a hostile **three-second shadow echo** that retraces your route. In the exposed alpine sector, collapsing snow cornices and moving platforms add another layer of danger.
+You are the station's last explorer. Heat and cool each console to bend bridges across frozen chasms, hold alignment steady until stabilization completes, lock every circuit, and breach the airlock—all while outmaneuvering a hostile **three-second shadow echo** that replays your exact historical trajectory.
 
-**The central challenge:** solve a temperature-and-angle alignment problem while moving through a platforming environment that punishes hesitation.
+> **The central tension:** every thermal adjustment costs precious time, and lingering motionless at a console for **3.0 seconds** allows your own past self to converge directly onto your position.
 
-## Game at a glance
+---
 
-| | Details |
+## Game at a Glance
+
+| Specification | Details |
 |---|---|
-| Project | Glacier Bimetallic (G1033) |
-| Genre | 2D physics / thermal puzzle platformer |
-| Camera | Fixed side-view, single-screen stages |
-| Rendering | HTML5 Canvas 2D |
-| Runtime | Vanilla JavaScript ES modules, CSS, HTML |
-| Stages | 2 hand-configured levels |
-| Main systems | Bimetallic thermal simulation, movable bridges, timed shadow replay, snow hazards |
-| External game engine | None |
-| Build step | None required |
+| **Project** | Glacier Bimetallic (`G1033`) |
+| **Genre** | 2D Thermal-Physics Puzzle / Survival Platformer |
+| **Live Deployment** | [glacier-bimetallic.vercel.app](https://glacier-bimetallic.vercel.app/) |
+| **Campaign Scope** | **5 sectors** · **11 thermal assemblies** · **11 crevasse bridges** |
+| **Camera & Resolution** | Fixed single-screen side view · `1280 × 720` logical space (HiDPI DPR up to 2×) |
+| **Rendering & Audio** | Layered HTML5 Canvas 2D + procedural Web Audio API sound synthesis |
+| **Tech Stack** | Vanilla JavaScript ES Modules, CSS3, HTML5 — **zero external dependencies or build step** |
+| **Progression** | Sector unlocks persist automatically via `localStorage` |
 
-## Visual direction — Arctic Noir
+---
 
-The game uses a dark, cinematic glacier palette: midnight navy and deep blue ice, cyan frost highlights, copper and amber machinery, and a violet shadow presence. The environments are supported by layered Canvas rendering, weather effects, atmospheric fog, particles, lighting, and procedural character animation.
+## Visual Identity — Arctic Noir
+
+Built around a high-contrast cold-glacier / warm-machinery palette:
+
+| Color | Hex | Role |
+|---|---|---|
+| Midnight Navy | `#081322` | Deep cavern shadows & translucent UI panels |
+| Deep Glacier | `#12283E` | Subterranean ice walls & industrial steel decks |
+| Frozen Blue | `#24536B` | Steel-nickel bimetallic layer & midground trusses |
+| Ice Cyan | `#70B9CB` | Glacial ice surfaces, crystals, cooling glow & focus rings |
+| Frost White | `#C8E5E9` | Snow caps, falling snowfall, frost rime & crisp typography |
+| Copper | `#B66B43` | Conduits, console frames, rivets & active circuit traces |
+| Thermal Amber | `#FF9B42` | Heating glow, embers, warning telegraphs & primary accents |
+| Shadow Violet | `#34213F` | Three-second echo aura & proximity warning vignette |
+
+---
+
+## The Five Sectors
 
 <table>
   <tr>
     <td width="50%">
-      <img src="assets/bg_cavern.jpg" alt="Sub-zero research cavern environment" width="100%" />
-      <p align="center"><strong>Sector 01 · Sub-zero research cavern</strong></p>
+      <img src="assets/bg_cavern.jpg" alt="Sector 01 — Sub-Zero Research Lab" width="100%" />
+      <p align="center"><strong>Sector 01 · The First Conduction</strong><br /><sub>Sub-Zero Research Lab · Tutorial / Medium</sub></p>
     </td>
     <td width="50%">
-      <img src="assets/bg_alpine.jpg" alt="Exposed alpine storm crossing environment" width="100%" />
-      <p align="center"><strong>Sector 02 · Exposed alpine crossing</strong></p>
+      <img src="assets/bg_alpine.jpg" alt="Sector 02 — Exposed Alpine Crossing" width="100%" />
+      <p align="center"><strong>Sector 02 · The Last Thermal Cycle</strong><br /><sub>Exposed Alpine Crossing · Hard</sub></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <img src="assets/bg_vault.jpg" alt="Sector 03 — Cryogenic Conduit Vault" width="100%" />
+      <p align="center"><strong>Sector 03 · The Abyssal Relay</strong><br /><sub>Cryogenic Conduit Vault · Hard</sub></p>
+    </td>
+    <td width="50%">
+      <img src="assets/bg_chasm.jpg" alt="Sector 04 — Suspended Aurora Rift" width="100%" />
+      <p align="center"><strong>Sector 04 · The Pendulum Chasm</strong><br /><sub>Suspended Aurora Rift · Very Hard</sub></p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center">
+      <img src="assets/bg_core.jpg" alt="Sector 05 — Glacial Reactor Core" width="82%" />
+      <p align="center"><strong>Sector 05 · Core Zero Overdrive</strong><br /><sub>Glacial Reactor Core · Extreme Finale</sub></p>
     </td>
   </tr>
 </table>
 
-*The images above are the bundled environment backgrounds, not gameplay screenshots.*
+<sub>*Visuals above are the bundled Arctic Noir environment backdrops rendered behind multi-layer parallax trusses, fog bands, snow, glowing crystals, and interactive machinery.*</sub>
 
-## Gameplay
+### Sector & Thermal Matrix
 
-### 01 — The First Conduction
+| Sector | Title | Environment | Assemblies (Target Temp / Angle) | Key Mechanics & Hazards |
+|---|---|---|---|---|
+| **01** | **The First Conduction** | Sub-Zero Research Lab | `B-01`: Heat `68.0°C` (`+25.0°`) | Tutorial bridge alignment, catwalk dodge loop, slippery ice exit pad, 3s shadow |
+| **02** | **The Last Thermal Cycle** | Exposed Alpine Crossing | `C-01`: Heat `72.0°C` (`+27.5°`)<br />`C-02`: Cool `30.0°C` (`−20.0°`) | Horizontal ferry, vertical ice lift, geothermal exhaust drift, 2 shearing cornices |
+| **03** | **The Abyssal Relay** | Cryogenic Conduit Vault | `V-01`: Cool `32.0°C` (`−18.0°`)<br />`V-02`: Heat `74.0°C` (`+27.6°`) | Cryo-drop descent into sump basin, vertical lift ascent, 2 staggered cornices |
+| **04** | **The Pendulum Chasm** | Suspended Aurora Rift | `P-01`: Heat `66.0°C` (`+20.0°`)<br />`P-02`: Cool `34.0°C` (`−20.0°`)<br />`P-03`: Heat `62.0°C` (`+18.0°`) | Triple-circuit skyway, **diagonal moving ice shuttle**, vertical lift, 2 chasm cornices |
+| **05** | **Core Zero Overdrive** | Glacial Reactor Core | `CORE-01`: Heat `78.0°C` (`+28.0°`)<br />`CORE-02`: Cool `24.0°C` (`−23.4°`)<br />`CORE-03`: Heat `70.0°C` (`+22.0°`) | Extreme thermal swings, high-heat exhaust (`72°C` ambient), fast shuttles, **3 cornices** |
 
-**Sector:** Sub-zero Research Lab  
-**Focus:** Learn the thermal bridge system and the shadow echo.
+---
 
-- One bimetallic assembly controls the first crevasse bridge.
-- Heat the strip to the level's target of **68°C**, aligning it to approximately **+25°**.
-- Keep both temperature and angle inside their tolerance windows until the stabilization timer completes.
-- Engage the circuit latch, cross the bridge, and reach the exit airlock.
-- No snow cornices are configured in this introductory sector; the main pressure comes from the bridge puzzle and the delayed shadow.
+## Core Systems
 
-### 02 — The Last Thermal Cycle
+### 1. Bimetallic Thermal Simulation (`src/thermal.js`, `src/bridge.js`)
+Each thermal assembly models two bonded metals—high-expansion **copper** and low-expansion **steel–nickel**—across a `0–100°C` range around a `50°C` neutral point:
 
-**Sector:** Exposed Alpine Crossing  
-**Focus:** Manage two opposing thermal targets under active environmental hazards.
+```text
+angle = clamp((temperature - neutralTemperature) * bendCoefficient, -35°, +35°)
+```
 
-- Two separate assemblies must be latched before the exit opens.
-- **High-heat span:** target **72°C** and **+27.5°**.
-- **Cryo-cool return:** target **30°C** and **−20°**.
-- Moving platforms require careful timing and repositioning.
-- Two snow cornices cycle through warning, cracking, shearing, falling, unsafe, and recovery phases.
-- The three-second shadow remains active throughout the expedition.
+- **Thermal inertia & release damping**: Heating (`Q`) and cooling (`R`) build thermal velocity that settles cleanly without unnatural snapping, while environmental drift pulls unlatched strips back toward local ambient (or geothermal exhaust) temperature.
+- **Four-part latch lock**: Engaging a circuit requires (1) temperature inside its tolerance band, (2) strip angle inside its tolerance band, (3) continuous stability for the full stabilization timer (`0.6s–0.75s`), and (4) explicit latch activation (`E` or **ENGAGE LATCH**).
+- **Physical crevasse bridges**: Bridges smoothly track their paired strip angle, support sloped walking collision (`src/physics.js`), and dock flush into adjacent decks upon electrical lock.
 
-### The route to completion
+### 2. Three-Second Shadow Echo (`src/shadow.js`)
+Rather than chasing with pathfinding AI, the shadow records timestamped samples of your position, velocity, facing direction, ground/air state, and animation phase, replaying your **exact interpolated path 3.0 seconds behind**:
 
-1. Traverse the current sector and locate an unlatched thermal assembly.
-2. Open its thermal console when you are close enough.
-3. Adjust the strip with heat or cooling until both target readings are in range.
-4. Hold the readings steady until stabilization is complete.
-5. Engage the latch, which locks the associated bridge into place.
-6. Repeat for every assembly in the sector, then reach the exit airlock.
+- A violet/cyan countdown rift charges at spawn for the first 3.0 seconds after initial movement.
+- Standing still at a console for 3 seconds causes your echo to arrive directly on top of you.
+- Proximity triggers a subtle vignette warning, HUD danger meter, and low acoustic pulse before collision triggers defeat.
 
-The airlock only completes the level after **all assemblies are latched**.
+### 3. Seven-State Shearing Snow Cornices (`src/cornice.js`)
+From Sector 02 onward, unstable snow overhangs cycle through seven distinct states with clear visual and audio telegraphs:
 
-## Core systems
+```text
+STABLE → WARNING → CRACKING → SHEARING → FALLING → UNSAFE → RECOVERY
+```
 
-### Bimetallic thermal simulation
+Fracture cracks glow amber, ice dust sheds below, and collapses trigger debris bursts and controlled camera shake.
 
-Each assembly models two bonded metal layers with different thermal expansion behavior. Temperature changes drive a corresponding bend angle; the bridge follows that angle smoothly.
+### 4. Responsive Movement & Layered Animation (`src/player.js`, `src/animation.js`)
+- Delta-time physics with **coyote time** (`0.11s`), **jump buffering** (`0.12s`), variable-height jumping, moving/diagonal platform carry, and surface-tuned friction (`snow`, slippery `ice`, riveted `metal`).
+- Procedural 8-state explorer animation (`idle`, `walk`, `run`, `jump`, `fall`, `land`, `interact`, `dead`) with secondary scarf motion, glowing thermal backpack instrument, and cold breath puffs.
 
-- Temperature range: **0–100°C**
-- Neutral temperature: **50°C**
-- Default bend limits: **−35° to +35°**
-- Thermal inertia and ambient-temperature drift prevent instant, perfectly linear changes.
-- Each assembly has its own configured target temperature, target angle, tolerances, and stabilization duration.
-
-A latch is available only when **both** measurements are inside their configured windows and have remained there for the complete stabilization period. Releasing the controls too early or drifting outside either window resets stabilization. The player must then explicitly engage the latch.
-
-### Three-second shadow echo
-
-The shadow is not a conventional enemy with independent pathfinding. It replays timestamped samples of the explorer's own position and movement state, interpolated at a fixed **3.0-second delay**.
-
-The result is a delayed duplicate of the player's route. Backtracking, lingering beside a console, or repeating a movement pattern can bring the echo into contact with the present explorer. Collision with the materialized shadow triggers defeat.
-
-### Shearing snow cornices
-
-The alpine sector's overhangs communicate danger before becoming hazardous. Their state sequence is:
-
-`STABLE → WARNING → CRACKING → SHEARING → FALLING → UNSAFE → RECOVERY`
-
-Visual fracture cues, falling debris, sound, and camera shake signal the change in state. The falling cornice and the debris field during its unsafe phase can defeat the player.
-
-### Platforming and movement
-
-The explorer supports left/right movement, variable-height jumping, jump buffering, and coyote time. The second sector also introduces horizontally and vertically moving platforms. Ice, snow, and metal surfaces are rendered with different visual treatments.
+---
 
 ## Controls
 
 | Input | Action | Context |
 |---|---|---|
-| `A` / `D` or `←` / `→` | Move left / right | Gameplay |
-| `Space`, `W`, or `↑` | Jump (hold for variable height) | Gameplay |
-| `E` | Open a nearby thermal console | Near an unlatched assembly |
-| `Q` | Heat the bimetallic strip | Thermal console open; hold to heat |
-| `R` | Cool the bimetallic strip | Thermal console open; hold to cool |
-| `E` | Engage a stabilized latch | Thermal console open and alignment ready |
-| `Esc` | Close the console, or pause/resume | Gameplay / interaction |
-| Mouse click | Select menu items or a nearby assembly | Menus / gameplay |
-| Mouse hold | Hold the Heat or Cool console button | Thermal console |
-| HUD **RESTART** button | Restart the current sector | Gameplay |
-| HUD **PAUSE** button | Pause the expedition | Gameplay |
+| `A` / `D` or `←` / `→` | Move left / right | Gameplay (auto-exits console to dodge) |
+| `Space`, `W`, or `↑` | Jump (hold for higher arc) | Gameplay |
+| `E` | Open console / Engage stabilized latch | Near assembly / Console open |
+| `Q` | Heat bimetallic strip (hold) | Thermal console open |
+| `R` | Cool bimetallic strip (hold) | Thermal console open |
+| `Esc` / `P` | Close console / Pause or Resume | Gameplay / Menus |
+| `Backspace` | Quick-restart current sector | Active play |
+| `Enter` / `Space` / `R` | Instant retry | Defeat screen |
+| **Mouse** | Click assemblies, hold Heat/Cool, click Latch, adjust audio sliders & menus | Everywhere |
 
-After defeat, use **Enter**, **Space**, or **R** to retry, or use the on-screen retry button. The `R` key is the **cool** control while the thermal console is open.
+---
 
-## Run locally
+## Run Locally
 
-Glacier Bimetallic is a static browser project. It uses native JavaScript ES modules and does not require a package installation, bundler, or compilation step.
-
-### Requirements
-
-- A modern desktop browser with Canvas 2D, ES module, and Web Audio API support (Chrome, Firefox, or Edge).
-- Python 3 for the simplest local HTTP server, or Node.js if you prefer `serve`.
-
-### Start the game
-
-1. Clone the repository:
-
-   ```bash
-   git clone https://github.com/Santhosh-DataFetch/Glacier-Bimetallic.git
-   cd Glacier-Bimetallic
-   ```
-
-2. Start a local server from the repository root:
-
-   ```bash
-   python3 -m http.server 8080
-   ```
-
-3. Open the game in your browser:
-
-   ```text
-   http://localhost:8080
-   ```
-
-Alternative with Node.js:
+Glacier Bimetallic uses native browser ES Modules with zero npm packages or build steps.
 
 ```bash
-npx serve -p 8080 .
+# 1. Clone the repository
+git clone https://github.com/Santhosh-DataFetch/Glacier-Bimetallic.git
+cd Glacier-Bimetallic
+
+# 2. Serve over a local HTTP server (Python 3 or Node.js)
+python3 -m http.server 8080
+# or: npx serve -p 8080 .
 ```
 
-> **Important:** Do not open `index.html` directly with a `file://` URL. Browsers restrict native ES module loading from the local filesystem. Serve the folder over HTTP instead.
+Then open **`http://localhost:8080`** in Chrome, Edge, or Firefox.
 
-## Project structure
+> **Note:** Serve via HTTP rather than opening `index.html` directly over `file://`, as browsers block native ES module imports from local filesystem URLs.
+
+---
+
+## Architecture
 
 ```text
 Glacier-Bimetallic/
-├── index.html              # Canvas host, menus, HUD, thermal console and overlays
-├── styles.css              # Arctic Noir styling, responsive frame and interface
+├── index.html               # 16:9 Canvas stage, HUD, smart-docked console, menus & ARIA labels
+├── styles.css               # Arctic Noir glassmorphism, copper framing & focus-visible styles
 ├── assets/
-│   ├── bg_cavern.jpg        # Sector 01 cavern environment
-│   └── bg_alpine.jpg        # Sector 02 alpine environment
+│   ├── bg_cavern.jpg        # Sector 01 — Sub-Zero Research Lab
+│   ├── bg_alpine.jpg        # Sector 02 — Exposed Alpine Crossing
+│   ├── bg_vault.jpg         # Sector 03 — Cryogenic Conduit Vault
+│   ├── bg_chasm.jpg         # Sector 04 — Suspended Aurora Rift
+│   └── bg_core.jpg          # Sector 05 — Glacial Reactor Core
 └── src/
-    ├── main.js              # Application entry point and game boot
-    ├── game.js              # Main loop, scene state, level flow and win/lose logic
-    ├── scenes.js             # Game-state constants and screen transitions
-    ├── input.js              # Keyboard and mouse input manager
-    ├── player.js             # Explorer movement, jump and world collision
-    ├── physics.js            # Shared movement and collision helpers
-    ├── levels.js             # Level layouts and per-assembly configuration
-    ├── thermal.js            # Temperature, bend angle, stabilization and latch logic
-    ├── bridge.js             # Bridge geometry and thermal-angle following
-    ├── shadow.js             # Timestamped three-second movement replay
-    ├── cornice.js            # Snow-cornice hazard state machine
-    ├── renderer.js           # Canvas world, environment and HUD-adjacent rendering
-    ├── animation.js          # Explorer and shadow character animation
-    ├── particles.js          # Snow, frost, sparks, debris and screen effects
-    ├── audio.js              # Procedural Web Audio sound design
-    └── ui.js                 # Menus, HUD, thermal controls and overlays
+    ├── main.js              # Entry point & DOMContentLoaded bootstrap
+    ├── game.js              # Fixed-dt loop, progression persistence, shortcuts & win/lose checks
+    ├── scenes.js            # Explicit finite state machine & fade veil transitions
+    ├── input.js             # Keyboard & 1280x720 projected mouse input manager
+    ├── physics.js           # World bounds, AABB, moving platform carry & sloped bridge collision
+    ├── player.js            # Explorer physics, coyote time, jump buffer & surface friction
+    ├── levels.js            # Data-driven definitions for Sectors 01–05
+    ├── thermal.js           # Bimetallic expansion, inertia, drift, stabilization & latching
+    ├── bridge.js            # Rotating bridge segment geometry & lock tracking
+    ├── shadow.js            # Timestamped 3.0s replay buffer & binary-search interpolation
+    ├── cornice.js           # 7-state shearing snow cornice hazard controller
+    ├── renderer.js          # Multi-layer parallax, conduits, vents, bridges & lighting
+    ├── animation.js         # 8-state procedural explorer & shadow silhouette rendering
+    ├── particles.js         # Snowfall, thermal sparks, frost shards, arcs & camera shake
+    ├── audio.js             # Procedural Web Audio wind, footsteps, thermal & impact synthesis
+    └── ui.js                # HUD telemetry, left/right-docked console & 5-sector selection UI
 ```
 
-## Architecture notes
+### Game State Machine
 
-The application boots from `src/main.js`, which creates the `Game` instance after the DOM is ready. The game then runs an animation-frame loop that updates the active state and renders the current scene.
+```text
+BOOT → TITLE → LEVEL_INTRO → PLAYING ↔ INTERACTING → PAUSED
+                                │
+                                ├── PLAYER_DEAD (instant retry)
+                                ├── LEVEL_COMPLETE (Sectors 01–04)
+                                └── GAME_COMPLETE (Sector 05 Victory · 11/11 Circuits)
+```
 
-The main state flow is explicit:
-
-`BOOT → TITLE → LEVEL_INTRO → PLAYING ↔ INTERACTING → PAUSED`
-
-Additional terminal/progression states include `PLAYER_DEAD`, `LEVEL_COMPLETE`, and `GAME_COMPLETE`. Level definitions are data-driven in `src/levels.js`; thermal assemblies, bridges, moving platforms, and cornices are constructed from each level's configuration.
-
-The canvas uses a logical **1280 × 720** coordinate space and scales its backing resolution for high-DPI displays (capped at a device-pixel ratio of 2). CSS maintains a 16:9 game frame while adapting the surrounding layout to the viewport.
+---
 
 ## Troubleshooting
 
-| Issue | What to try |
+| Symptom | Fix |
 |---|---|
-| The page is blank or modules fail to load | Start the HTTP server from the repository root; do not use `file://`. |
-| The game does not respond to keyboard input | Click the game window once, then try the controls again. |
-| The heat/cool controls appear inactive | Move close to an unlatched assembly and press `E` to open its console. |
-| The latch cannot be engaged | Check both temperature and angle, wait for stabilization to finish, then press `E`. |
-| Audio is initially silent | Start the game or interact once; browsers may defer Web Audio until a user gesture. |
-| The exit remains locked | Confirm that every thermal assembly in the current sector is latched. |
-
-## Development notes
-
-- Level geometry and tuning values live in `src/levels.js`; adjust targets and tolerances there rather than hard-coding them in the UI.
-- The thermal model and latch eligibility are encapsulated in `src/thermal.js`.
-- Shadow delay and replay sampling are handled by `src/shadow.js`.
-- Cornice timings and hazardous collision phases are handled by `src/cornice.js`.
-- Rendering, mechanics, input, audio, and UI are separated into individual modules to keep the game loop manageable.
-
-## Repository
-
-- **Source:** [Santhosh-DataFetch/Glacier-Bimetallic](https://github.com/Santhosh-DataFetch/Glacier-Bimetallic)
-- **Default branch:** `main`
-- **Play locally:** follow the instructions above.
-
-There is no separate hosted demo URL documented in this repository at the moment. A GitHub repository page is the source-code location, not a playable deployment.
+| Blank page or module load error | Run an HTTP server (`python3 -m http.server 8080`) instead of `file://`. |
+| Keyboard input unresponsive | Click inside the game viewport once to focus the window. |
+| Latch button stays locked out | Keep both Temperature and Strip Angle inside the green target bands until Stabilization reaches `0.00s`. |
+| Audio silent on load | Click any button or press a key; browsers unlock Web Audio on first user gesture. |
+| Exit airlock won't open | Ensure every thermal assembly in the sector is latched (`x / x` in the top-left HUD). |
 
 ---
 
 <div align="center">
   <strong>GLACIER BIMETALLIC · G1033</strong><br />
-  <sub>Thermal precision. Frozen terrain. A shadow that remembers every step.</sub>
+  <sub>Thermal precision. Frozen terrain. A shadow that remembers every step.</sub><br /><br />
+  <a href="https://glacier-bimetallic.vercel.app/">Play on Vercel</a> ·
+  <a href="https://github.com/Santhosh-DataFetch/Glacier-Bimetallic">GitHub Repository</a>
 </div>
