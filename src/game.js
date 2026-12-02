@@ -27,7 +27,7 @@ export class Game {
     this.activeAssembly = null;
     this.nearbyAssembly = null;
 
-    this.unlockedLevelIndex = 0;
+    this.unlockedLevelIndex = this._loadUnlockedLevel();
     this.completedLevels = new Set();
     this.levelRetries = LEVEL_DEFINITIONS.map(() => 0);
     this.levelBestTimes = LEVEL_DEFINITIONS.map(() => 0);
@@ -39,6 +39,23 @@ export class Game {
     this._rafId = null;
 
     this._setupResize();
+  }
+
+  _loadUnlockedLevel() {
+    try {
+      const saved = Number(localStorage.getItem('glacier_bimetallic_unlocked') || '0');
+      return Number.isFinite(saved) ? Math.max(0, Math.min(LEVEL_DEFINITIONS.length - 1, saved)) : 0;
+    } catch {
+      return 0;
+    }
+  }
+
+  _saveUnlockedLevel(idx) {
+    try {
+      localStorage.setItem('glacier_bimetallic_unlocked', String(idx));
+    } catch {
+      // Ignore storage restrictions
+    }
   }
 
   _setupResize() {
@@ -187,6 +204,7 @@ export class Game {
     this.completedLevels.add(idx);
     if (idx + 1 > this.unlockedLevelIndex && idx + 1 < LEVEL_DEFINITIONS.length) {
       this.unlockedLevelIndex = idx + 1;
+      this._saveUnlockedLevel(this.unlockedLevelIndex);
     }
     this.levelBestTimes[idx] = this.level.elapsed;
     this.activeAssembly = null;
