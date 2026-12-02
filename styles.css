@@ -893,3 +893,13 @@ html, body {
 .modal-actions .menu-btn:hover {
   transform: translateY(-1px);
 }
+
+.menu-btn:focus-visible,
+.hud-btn:focus-visible,
+.mech-btn:focus-visible,
+.level-card:focus-visible,
+.back-btn:focus-visible,
+.icon-close-btn:focus-visible {
+  outline: 2px solid var(--ice-cyan);
+  outline-offset: 2px;
+}
